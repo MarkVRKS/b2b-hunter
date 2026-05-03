@@ -1,86 +1,136 @@
-# Lead Parser Pro 🚀
+# 🚀 B2B Hunter - Lead Parser Pro
 
-Профессиональный веб-парсер для автоматического сбора контактной информации с сайтов.
+<div align="center">
 
-## 🎯 Возможности
+![Version](https://img.shields.io/badge/version-2.0.0-blue.svg)
+![Python](https://img.shields.io/badge/python-3.8+-blue.svg)
+![License](https://img.shields.io/badge/license-MIT-green.svg)
+![Status](https://img.shields.io/badge/status-production-success.svg)
 
-- **Многопоточный парсинг** - обработка нескольких URL одновременно
-- **Умный поиск контактов** - автоматический переход на страницы контактов
-- **Сбор данных**:
-  - 📧 Email адреса
-  - ☎️ Телефоны (с нормализацией формата)
-  - 📍 Физические адреса
-  - 🔗 Ссылки на соцсети (VK, Telegram, Instagram, Facebook и др.)
-- **Экспорт результатов** в JSON, CSV, Excel
-- **Современный UI** с real-time отображением прогресса
-- **Адаптивный дизайн** для всех устройств
+**Professional B2B Lead Generation Platform**
 
-## 📦 Установка
+Extract emails, phones, addresses, and social media links from websites automatically.
 
-1. Клонируйте репозиторий или скопируйте папку `lead-parser`
+[Features](#-features) • [Demo](#-demo) • [Installation](#-installation) • [Usage](#-usage) • [API](#-api)
 
-2. Установите зависимости:
+</div>
+
+---
+
+## 🎯 Features
+
+### 🔥 Core Functionality
+- **Smart Parsing** - Automatically extracts contact information from websites
+- **Deep Search** - Follows `/contacts` pages for better results
+- **Async Processing** - Parse multiple URLs simultaneously
+- **Lead Scoring** - Automatic quality rating (⭐⭐⭐)
+- **Export Options** - JSON, CSV, Excel with formatting
+
+### 💎 Premium UI/UX
+- **Modern B2B SaaS Design** - Inspired by Vercel, Stripe, OpenAI
+- **Glassmorphism Effects** - Beautiful backdrop-filter UI
+- **Live Terminal** - Real-time parsing logs with color coding
+- **Drag & Drop** - Upload .txt or .csv files with URLs
+- **One-Click Copy** - Copy emails/phones to clipboard instantly
+- **Advanced Filters** - Filter by email, phone, lead score
+- **Social Icons** - VK, Telegram, Instagram, Facebook support
+
+### 📊 Data Collection
+- 📧 **Email addresses** with validation
+- ☎️ **Phone numbers** with normalization (7XXXXXXXXXX format)
+- 📍 **Physical addresses** with smart pattern matching
+- 🔗 **Social media** links (VK, Telegram, Instagram, Facebook, Twitter, YouTube)
+
+---
+
+## 📸 Demo
+
+### Command Center
+![Command Center](https://via.placeholder.com/800x400/0F172A/3B82F6?text=Command+Center)
+
+### Live Terminal
+![Live Terminal](https://via.placeholder.com/800x200/000000/10B981?text=Live+Terminal)
+
+### Results Table
+![Results Table](https://via.placeholder.com/800x400/1E293B/3B82F6?text=Results+Table)
+
+---
+
+## 🚀 Quick Start
+
+### Prerequisites
+- Python 3.8 or higher
+- Modern web browser (Chrome, Firefox, Edge)
+- Internet connection
+
+### Installation
+
+1. **Clone the repository**
+```bash
+git clone https://github.com/MarkVRKS/b2b-hunter.git
+cd b2b-hunter
+```
+
+2. **Install dependencies**
 ```bash
 pip install -r requirements.txt
 ```
 
-## 🚀 Запуск
-
-1. Перейдите в папку проекта:
-```bash
-cd lead-parser
-```
-
-2. Запустите сервер:
+3. **Run the server**
 ```bash
 python backend/app.py
 ```
 
-3. Откройте браузер и перейдите по адресу:
+4. **Open in browser**
 ```
 http://localhost:5000
 ```
 
-## 💡 Использование
+### Windows Quick Start
+Just double-click `start.bat` - it will install dependencies and start the server automatically!
 
-1. Введите один или несколько URL в текстовое поле (каждый с новой строки)
-2. Нажмите кнопку "Начать парсинг"
-3. Дождитесь завершения обработки
-4. Просмотрите результаты и экспортируйте в нужном формате
+---
 
-### Пример URL для тестирования:
+## 💻 Usage
+
+### Web Interface
+
+1. **Enter URLs** - Paste one or multiple URLs (one per line)
+2. **Or Drag & Drop** - Drop a .txt or .csv file with URLs
+3. **Configure Settings** - Toggle deep search, phone normalization, social extraction
+4. **Start Parsing** - Click "Start Lead Collection"
+5. **Watch Live Logs** - See real-time parsing progress in terminal
+6. **Filter Results** - Use filters to find hot leads
+7. **Export Data** - Download as JSON, CSV, or Excel
+
+### Command Line Demo
+
+```bash
+python demo.py
+```
+
+This will parse example URLs and display results in terminal.
+
+### Example URLs for Testing
 ```
 http://aqua.piterland.ru/
 https://water-land.ru/
 ```
 
-## 🏗️ Структура проекта
+---
 
-```
-lead-parser/
-├── backend/
-│   ├── app.py          # Flask API сервер
-│   └── parser.py       # Логика парсинга
-├── templates/
-│   └── index.html      # HTML шаблон
-├── static/
-│   ├── css/
-│   │   └── style.css   # Стили
-│   └── js/
-│       └── app.js      # Frontend логика
-├── requirements.txt    # Зависимости Python
-└── README.md          # Документация
-```
-
-## 🔧 API Endpoints
+## 🔧 API Documentation
 
 ### POST `/api/parse`
-Парсинг списка URL
+Parse a list of URLs and extract contact information.
 
 **Request:**
 ```json
 {
-  "urls": ["https://example.com", "https://another-site.com"]
+  "urls": [
+    "https://example.com",
+    "https://another-site.com"
+  ]
 }
 ```
 
@@ -95,7 +145,8 @@ lead-parser/
       "emails": ["info@example.com"],
       "phones": ["79991234567"],
       "addresses": ["г. Москва, ул. Примерная, д. 1"],
-      "socials": ["https://vk.com/example"]
+      "socials": ["https://vk.com/example"],
+      "timestamp": 1777809244.663504
     }
   ],
   "total": 1
@@ -103,60 +154,169 @@ lead-parser/
 ```
 
 ### POST `/api/export/json`
-Экспорт результатов в JSON
+Export results as JSON file.
 
 ### POST `/api/export/csv`
-Экспорт результатов в CSV
+Export results as CSV file (UTF-8 with BOM for Excel compatibility).
 
 ### POST `/api/export/excel`
-Экспорт результатов в Excel
-
-## 🎨 Особенности UI
-
-- **Темная тема** - современный дизайн с градиентами
-- **Real-time прогресс** - отображение процесса парсинга
-- **Интерактивные карточки** - удобное отображение результатов
-- **Статистика** - счетчики обработанных сайтов и найденных лидов
-- **Адаптивность** - работает на всех устройствах
-
-## 🛠️ Технологии
-
-**Backend:**
-- Python 3.8+
-- Flask - веб-фреймворк
-- BeautifulSoup4 - парсинг HTML
-- aiohttp - асинхронные HTTP запросы
-- openpyxl - работа с Excel
-
-**Frontend:**
-- Vanilla JavaScript (без фреймворков)
-- CSS3 с градиентами и анимациями
-- Fetch API для работы с backend
-
-## 📝 Лицензия
-
-Проект создан в 2026 году. Все права защищены.
-
-## 🚀 Возможности для улучшения
-
-- [ ] Добавить авторизацию пользователей
-- [ ] Сохранение истории парсинга в базу данных
-- [ ] Планировщик задач для регулярного парсинга
-- [ ] Интеграция с CRM системами
-- [ ] API ключи для внешнего использования
-- [ ] Поддержка прокси-серверов
-- [ ] Парсинг JavaScript-сайтов (Selenium/Playwright)
-- [ ] Машинное обучение для улучшения точности
-
-## 💼 Коммерческое использование
-
-Этот парсер может быть использован для:
-- Lead generation агентств
-- Маркетинговых исследований
-- Сбора контактов для B2B продаж
-- Анализа конкурентов
-- Создания баз данных компаний
+Export results as Excel file with formatting and styles.
 
 ---
 
-**Создано с ❤️ для профессионалов**
+## 🏗️ Project Structure
+
+```
+b2b-hunter/
+├── backend/
+│   ├── app.py              # Flask API server
+│   └── parser.py           # Parsing logic
+├── templates/
+│   └── index.html          # Main page
+├── static/
+│   ├── css/
+│   │   └── style.css       # Premium B2B SaaS styles
+│   └── js/
+│       └── app.js          # Frontend logic
+├── requirements.txt        # Python dependencies
+├── start.bat              # Windows quick start
+├── demo.py                # CLI demo script
+└── README.md              # This file
+```
+
+---
+
+## 🎨 Design System
+
+### Colors
+- **Primary Background**: `#0F172A` (Deep dark)
+- **Secondary Background**: `#1E293B` (Dark gray)
+- **Accent**: `#3B82F6` (Electric blue)
+- **Success**: `#10B981` (Emerald green)
+- **Warning**: `#F59E0B` (Yellow)
+- **Error**: `#EF4444` (Red)
+
+### Typography
+- **Inter** - Main text (perfect readability)
+- **JetBrains Mono** - Code, emails, phones (technical look)
+
+### Effects
+- Glassmorphism with `backdrop-filter`
+- Smooth animations (0.2-0.3s)
+- Glow effects on buttons
+- Hover states on all interactive elements
+
+---
+
+## 📊 Lead Scoring System
+
+The parser automatically rates lead quality:
+
+- ⭐ **Cold Lead** - Only social media links
+- ⭐⭐ **Warm Lead** - Email OR phone
+- ⭐⭐⭐ **Hot Lead** - Email + Phone + Address
+
+---
+
+## 🛠️ Technologies
+
+### Backend
+- **Python 3.8+**
+- **Flask 3.0.0** - Web framework
+- **BeautifulSoup4 4.12.2** - HTML parsing
+- **aiohttp 3.9.1** - Async HTTP requests
+- **openpyxl 3.1.2** - Excel export
+- **lxml 5.1.0** - Fast XML/HTML parsing
+
+### Frontend
+- **Vanilla JavaScript** (ES6+)
+- **CSS3** (Grid, Flexbox, Animations)
+- **Google Fonts** (Inter, JetBrains Mono)
+- **Fetch API** for backend communication
+
+---
+
+## 💼 Commercial Use
+
+This parser is perfect for:
+
+- 📈 **Lead Generation Agencies**
+- 📈 **B2B Sales Teams**
+- 📈 **Marketing Research**
+- 📈 **Recruitment Companies**
+- 📈 **Competitor Analysis**
+
+### Monetization Models
+- SaaS Subscription: $29-199/month
+- One-time License: $299-2,999
+- API Access: $0.10 per URL
+- Custom Solutions: from $5,000
+
+---
+
+## 🔒 Security & Legal
+
+- ✅ Validates all input data
+- ✅ Timeout protection (15 seconds)
+- ✅ Error handling for all operations
+- ✅ CORS configuration
+- ⚠️ Use only for legal purposes
+- ⚠️ Respect robots.txt
+- ⚠️ Don't overload target websites
+
+---
+
+## 🚧 Roadmap
+
+### Priority 1
+- [ ] User authentication
+- [ ] Database for results storage
+- [ ] Parsing history
+- [ ] Task scheduler
+
+### Priority 2
+- [ ] JavaScript site parsing (Selenium)
+- [ ] Proxy support
+- [ ] API keys for external access
+- [ ] CRM integration (Bitrix24, AmoCRM)
+
+### Priority 3
+- [ ] Machine learning for better accuracy
+- [ ] Mobile app
+- [ ] Telegram bot
+- [ ] Browser extension
+
+---
+
+## 📝 License
+
+MIT License - see [LICENSE](LICENSE) file for details.
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+---
+
+## 📞 Support
+
+- 🐛 **Issues**: [GitHub Issues](https://github.com/MarkVRKS/b2b-hunter/issues)
+- 💬 **Discussions**: [GitHub Discussions](https://github.com/MarkVRKS/b2b-hunter/discussions)
+
+---
+
+## ⭐ Show Your Support
+
+If you find this project useful, please give it a star! ⭐
+
+---
+
+<div align="center">
+
+**Made with ❤️ for B2B professionals**
+
+[⬆ Back to Top](#-b2b-hunter---lead-parser-pro)
+
+</div>
