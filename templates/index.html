@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="/static/css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <div class="container">
@@ -15,16 +15,24 @@
         <header class="header">
             <div class="logo">
                 <div class="logo-icon">LP</div>
-                <h1>Lead Parser Pro</h1>
+                <h1 data-i18n="app.title">Lead Parser Pro</h1>
             </div>
-            <div class="header-stats">
-                <div class="stat-item">
-                    <span class="stat-label">Processed</span>
-                    <span class="stat-value" id="totalParsed">0</span>
+            <div class="header-right">
+                <!-- Language Switcher -->
+                <div class="language-switcher">
+                    <button class="lang-btn active" data-lang="ru">RU</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
                 </div>
-                <div class="stat-item">
-                    <span class="stat-label">Leads Found</span>
-                    <span class="stat-value" id="totalLeads">0</span>
+                <!-- Stats -->
+                <div class="header-stats">
+                    <div class="stat-item">
+                        <span class="stat-label" data-i18n="stats.processed">Обработано</span>
+                        <span class="stat-value" id="totalParsed">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label" data-i18n="stats.leads">Найдено лидов</span>
+                        <span class="stat-value" id="totalLeads">0</span>
+                    </div>
                 </div>
             </div>
         </header>
@@ -34,15 +42,15 @@
             <!-- Command Center -->
             <section class="command-center">
                 <div class="section-header">
-                    <h2 class="section-title">Command Center</h2>
-                    <p class="section-subtitle">Enter URLs or drag & drop a file to start collecting leads</p>
+                    <h2 class="section-title" data-i18n="command.title">Командный центр</h2>
+                    <p class="section-subtitle" data-i18n="command.subtitle">Введите URL или перетащите файл для начала сбора лидов</p>
                 </div>
 
                 <!-- Drag & Drop Zone -->
                 <div class="drag-drop-zone" id="dragDropZone">
                     <div class="drag-drop-icon">📁</div>
-                    <div class="drag-drop-text">Drag & drop .txt or .csv file here</div>
-                    <div class="drag-drop-hint">or click to browse</div>
+                    <div class="drag-drop-text" data-i18n="dragdrop.text">Перетащите .txt или .csv файл сюда</div>
+                    <div class="drag-drop-hint" data-i18n="dragdrop.hint">или нажмите для выбора</div>
                     <input type="file" id="fileInput" accept=".txt,.csv" style="display: none;">
                 </div>
 
@@ -50,7 +58,8 @@
                 <div class="input-area">
                     <textarea
                         id="urlInput"
-                        placeholder="https://example.com&#10;https://another-site.com&#10;https://third-site.ru&#10;&#10;Paste up to 1000 URLs (one per line)"
+                        data-i18n-placeholder="input.placeholder"
+                        placeholder="https://example.com&#10;https://another-site.com&#10;https://third-site.ru&#10;&#10;Вставьте до 1000 URL (по одному на строку)"
                         rows="6"
                     ></textarea>
                 </div>
@@ -58,22 +67,22 @@
                 <!-- Settings Toggles -->
                 <div class="settings-row">
                     <div class="toggle-item">
+                        <label class="toggle-label" data-i18n="settings.deep">Глубокий поиск (переход на страницы /contacts)</label>
                         <div class="toggle-switch" id="toggleDeep">
                             <div class="toggle-slider"></div>
                         </div>
-                        <label class="toggle-label">Deep search (follow /contacts pages)</label>
                     </div>
                     <div class="toggle-item">
+                        <label class="toggle-label" data-i18n="settings.normalize">Нормализовать номера телефонов</label>
                         <div class="toggle-switch active" id="toggleNormalize">
                             <div class="toggle-slider"></div>
                         </div>
-                        <label class="toggle-label">Normalize phone numbers</label>
                     </div>
                     <div class="toggle-item">
+                        <label class="toggle-label" data-i18n="settings.socials">Извлекать ссылки на соцсети</label>
                         <div class="toggle-switch active" id="toggleSocials">
                             <div class="toggle-slider"></div>
                         </div>
-                        <label class="toggle-label">Extract social media links</label>
                     </div>
                 </div>
 
@@ -83,115 +92,115 @@
                         <svg class="btn-icon" viewBox="0 0 16 16" fill="none">
                             <path d="M8 2L8 14M8 14L12 10M8 14L4 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
-                        Start Lead Collection
+                        <span data-i18n="buttons.start">Начать сбор лидов</span>
                     </button>
                     <button id="clearBtn" class="btn btn-secondary">
                         <svg class="btn-icon" viewBox="0 0 16 16" fill="none">
                             <path d="M2 4H14M6 4V2H10V4M3 4L4 14H12L13 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
-                        Clear
+                        <span data-i18n="buttons.clear">Очистить</span>
                     </button>
+                </div>
+            </section>
+
+            <!-- Side Panel -->
+            <aside class="side-panel">
+                <!-- Stats Grid -->
+                <div class="stats-grid" id="statsGrid" style="display: none;">
+                    <div class="stat-card">
+                        <div class="stat-card-label" data-i18n="statcards.checked">Проверено сайтов</div>
+                        <div class="stat-card-value" id="statChecked">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-label" data-i18n="statcards.emails">Найдено Email</div>
+                        <div class="stat-card-value" id="statEmails">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-label" data-i18n="statcards.phones">Найдено телефонов</div>
+                        <div class="stat-card-value" id="statPhones">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-label" data-i18n="statcards.addresses">Найдено адресов</div>
+                        <div class="stat-card-value" id="statAddresses">0</div>
+                    </div>
                 </div>
 
                 <!-- Live Terminal -->
                 <div id="liveTerminal" class="live-terminal" style="display: none;">
                     <div class="terminal-header">
-                        <div class="terminal-dot red"></div>
-                        <div class="terminal-dot yellow"></div>
-                        <div class="terminal-dot green"></div>
-                        <div class="terminal-title">LIVE PARSING LOG</div>
+                        <div class="terminal-title" data-i18n="terminal.title">ЖУРНАЛ ПАРСИНГА</div>
                     </div>
                     <div class="terminal-content" id="terminalContent">
                         <!-- Terminal lines will be inserted here -->
                     </div>
                 </div>
-
-                <!-- Stats Grid -->
-                <div class="stats-grid" id="statsGrid" style="display: none;">
-                    <div class="stat-card">
-                        <div class="stat-card-label">Websites Checked</div>
-                        <div class="stat-card-value" id="statChecked">0</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-card-label">Emails Found</div>
-                        <div class="stat-card-value" id="statEmails">0</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-card-label">Phones Found</div>
-                        <div class="stat-card-value" id="statPhones">0</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-card-label">Addresses Found</div>
-                        <div class="stat-card-value" id="statAddresses">0</div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Results Section -->
-            <section id="resultsSection" class="results-section" style="display: none;">
-                <div class="results-header">
-                    <div>
-                        <h2 class="section-title">Lead Results</h2>
-                        <p class="section-subtitle">Click on any field to copy</p>
-                    </div>
-                    <div class="results-actions">
-                        <button id="exportJson" class="btn btn-secondary">
-                            <svg class="btn-icon" viewBox="0 0 16 16" fill="none">
-                                <path d="M8 2V10M8 10L11 7M8 10L5 7M2 12V13C2 13.5523 2.44772 14 3 14H13C13.5523 14 14 13.5523 14 13V12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                            JSON
-                        </button>
-                        <button id="exportCsv" class="btn btn-secondary">
-                            <svg class="btn-icon" viewBox="0 0 16 16" fill="none">
-                                <path d="M8 2V10M8 10L11 7M8 10L5 7M2 12V13C2 13.5523 2.44772 14 3 14H13C13.5523 14 14 13.5523 14 13V12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                            CSV
-                        </button>
-                        <button id="exportExcel" class="btn btn-secondary">
-                            <svg class="btn-icon" viewBox="0 0 16 16" fill="none">
-                                <path d="M8 2V10M8 10L11 7M8 10L5 7M2 12V13C2 13.5523 2.44772 14 3 14H13C13.5523 14 14 13.5523 14 13V12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                            Excel
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Filters -->
-                <div class="filters-bar">
-                    <button class="filter-btn active" data-filter="all">All Results</button>
-                    <button class="filter-btn" data-filter="with-email">With Email</button>
-                    <button class="filter-btn" data-filter="with-phone">With Phone</button>
-                    <button class="filter-btn" data-filter="hot-leads">Hot Leads ⭐⭐⭐</button>
-                    <button class="filter-btn" data-filter="hide-empty">Hide Empty</button>
-                </div>
-
-                <!-- Results Table -->
-                <div style="overflow-x: auto;">
-                    <table class="results-table">
-                        <thead>
-                            <tr>
-                                <th><input type="checkbox" id="selectAll" class="table-checkbox"></th>
-                                <th>URL</th>
-                                <th>Email</th>
-                                <th>Phone</th>
-                                <th>Address</th>
-                                <th>Socials</th>
-                                <th>Score</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-                        <tbody id="resultsTableBody">
-                            <!-- Results will be inserted here -->
-                        </tbody>
-                    </table>
-                </div>
-
-                <div id="emptyResults" class="empty-state" style="display: none;">
-                    <div class="empty-icon">📭</div>
-                    <p>No results to display</p>
-                </div>
-            </section>
+            </aside>
         </main>
+
+        <!-- Results Section -->
+        <section id="resultsSection" class="results-section" style="display: none;">
+            <div class="results-header">
+                <div>
+                    <h2 class="section-title" data-i18n="results.title">Результаты</h2>
+                    <p class="section-subtitle" data-i18n="results.subtitle">Нажмите на любое поле для копирования</p>
+                </div>
+                <div class="results-actions">
+                    <button id="exportJson" class="btn btn-secondary">
+                        <svg class="btn-icon" viewBox="0 0 16 16" fill="none">
+                            <path d="M8 2V10M8 10L11 7M8 10L5 7M2 12V13C2 13.5523 2.44772 14 3 14H13C13.5523 14 14 13.5523 14 13V12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        JSON
+                    </button>
+                    <button id="exportCsv" class="btn btn-secondary">
+                        <svg class="btn-icon" viewBox="0 0 16 16" fill="none">
+                            <path d="M8 2V10M8 10L11 7M8 10L5 7M2 12V13C2 13.5523 2.44772 14 3 14H13C13.5523 14 14 13.5523 14 13V12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        CSV
+                    </button>
+                    <button id="exportExcel" class="btn btn-secondary">
+                        <svg class="btn-icon" viewBox="0 0 16 16" fill="none">
+                            <path d="M8 2V10M8 10L11 7M8 10L5 7M2 12V13C2 13.5523 2.44772 14 3 14H13C13.5523 14 14 13.5523 14 13V12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Excel
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters-bar">
+                <button class="filter-btn active" data-filter="all" data-i18n="filters.all">Все результаты</button>
+                <button class="filter-btn" data-filter="with-email" data-i18n="filters.email">С Email</button>
+                <button class="filter-btn" data-filter="with-phone" data-i18n="filters.phone">С телефоном</button>
+                <button class="filter-btn" data-filter="hot-leads" data-i18n="filters.hot">Горячие лиды ⭐⭐⭐</button>
+                <button class="filter-btn" data-filter="hide-empty" data-i18n="filters.hide">Скрыть пустые</button>
+            </div>
+
+            <!-- Results Table -->
+            <div style="overflow-x: auto;">
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" id="selectAll" class="table-checkbox"></th>
+                            <th>URL</th>
+                            <th>Email</th>
+                            <th data-i18n="table.phone">Телефон</th>
+                            <th data-i18n="table.address">Адрес</th>
+                            <th data-i18n="table.socials">Соцсети</th>
+                            <th data-i18n="table.score">Оценка</th>
+                            <th data-i18n="table.status">Статус</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsTableBody">
+                        <!-- Results will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="emptyResults" class="empty-state" style="display: none;">
+                <div class="empty-icon">📭</div>
+                <p data-i18n="empty.text">Нет результатов для отображения</p>
+            </div>
+        </section>
     </div>
 
     <script src="/static/js/app.js"></script>
